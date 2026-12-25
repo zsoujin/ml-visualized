@@ -1,6 +1,13 @@
-# Interactive Logistic Regression
+# Интерактивная логистическая регрессия (Interactive Logistic Regression)
 
-Adjust the slider values to see how the binary classification curve using the Sigmoid function changes with different parameter values.
+Покрути ползунки и посмотри, как меняется S-образная кривая вероятности (**сигмоида / *Sigmoid***) при изменении веса $w$ и смещения $b$:
+
+$$\hat{y} = \sigma(w x + b) = \frac{1}{1 + e^{-(w x + b)}}$$
+
+> **На что обратить внимание:**
+> - **Увеличение $w$ по модулю** делает переход от $0$ к $1$ более резким («ступенькой») — модель становится более «уверенной» в границе.
+> - **Отрицательный $w$** зеркально переворачивает S-кривую (слева вероятность $1$, справа — $0$).
+> - **Смещение $b$** двигает точку перегиба (где вероятность равна ровно $0.5$) влево или вправо вдоль оси $X$.
 
 <iframe
   src="https://marimo.app/l/cs19cb?show-code=false&embed=true"

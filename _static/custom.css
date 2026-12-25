@@ -1,8 +1,8 @@
 :root {
-  --pst-font-family-heading: Georgia, serif !important;
+  --pst-font-family-base: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  --pst-font-family-heading: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", Roboto, "Helvetica Neue", Arial, sans-serif !important;
 }
 
-root,
 body,
 body p,
 h1,
@@ -13,26 +13,35 @@ h5,
 h6,
 .header-style,
 .toc-header,
-div.cell_output,
 .rst-content,
-.notebook_app,
-.rendered_html {
-  font-family: Georgia, serif !important;
-}
-
 .bd-article-container,
-.bd-content {
-  font-family: Georgia, serif !important;
-}
-
-.header-article .header-article-main h1,
-.header-article .header-article-main h2,
-.header-article .header-article-main h3 {
-  font-family: Georgia, serif !important;
-}
-
+.bd-content,
 .bd-sidebar {
-  font-family: Georgia, serif !important;
+  font-family: var(--pst-font-family-base) !important;
+}
+
+/* Красивые карточки для блоков «Простыми словами» и «Разбор формулы» */
+.bd-article blockquote {
+  background: #f5f8ff;
+  border-left: 4px solid #3b82f6;
+  border-radius: 0 8px 8px 0;
+  padding: 0.9rem 1.15rem;
+  margin: 1.1rem 0;
+  color: #1e293b;
+}
+
+.bd-article blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Удобная читаемость таблиц в шпаргалке */
+.bd-article table {
+  font-size: 0.94rem;
+}
+
+.bd-article table th {
+  background-color: #f1f5f9;
+  font-weight: 600;
 }
 
 button.sidebar-toggle.primary-toggle {

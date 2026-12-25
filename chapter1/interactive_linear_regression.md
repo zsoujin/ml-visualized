@@ -1,6 +1,13 @@
-# Interactive Linear Regression
+# Интерактивная линейная регрессия (Interactive Linear Regression)
 
-Adjust the slider values to see how the parameters affect the loss function. Gradient Descent will find the optimal parameters that minimize our loss function.
+Здесь можно «пощупать руками», как работают параметры линейной регрессии в формуле прямой:
+
+$$\hat{y} = w \cdot x + b$$
+
+> **Что крутить и на что смотреть:**
+> - **Вес / наклон $w$ (*weight / slope*)** — поворачивает прямую. Чем больше $w$, тем круче она идёт вверх.
+> - **Смещение $b$ (*bias / y-intercept*)** — двигает всю прямую целиком вверх или вниз, не меняя её наклон.
+> - **Функция потерь (*loss function*, MSE)** — показывает, насколько сильно прямая промахивается мимо точек. Попробуй вручную подобрать такие $w$ и $b$, чтобы ошибка стала минимальной, — именно это делает градиентный спуск (*Gradient Descent*) автоматически!
 
 <iframe
   src="https://marimo.app/l/9hsfob?show-code=false&embed=true"

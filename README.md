@@ -1,92 +1,46 @@
-# Machine Learning Visualized
+# Машинное обучение в визуализациях (персональная версия)
 
-![website](gifs/home.gif)
+Личный учебник по машинному обучению на базе Jupyter Book и Jupyter-ноутбуков: все формулы и сложные понятия объяснены простым языком на русском (с дублированием ключевых ML-терминов на английском в скобках), с разбором обозначений «по кирпичикам» и аналогиями с кодом.
 
-URL: [https://ml-visualized.com/](https://ml-visualized.com/)
+## Что внутри
 
-Machine Learning Visualized is a [Jupyter Book](https://jupyterbook.org/en/stable/intro.html) containing Jupyter Notebooks that implement and mathematically derive machine learning algorithms from first-principles.
+- **[`reference/math_symbols_and_glossary.md`](reference/math_symbols_and_glossary.md)** — единая шпаргалка по математическим символам ($\Sigma, \nabla, \partial, \sigma, \theta, \lambda, \odot$ и др.), 5 главных идей ML «на пальцах» и глоссарий терминов.
+- **Глава 1. Оптимизация (*Optimization*)**:
+  - `chapter1/linear_regression.ipynb` — линейная регрессия, MSE и градиентный спуск с нуля.
+  - `chapter1/optimizers.ipynb` — сравнение SGD, Momentum, RMSprop и Adam (на NumPy и PyTorch).
+  - `chapter1/interactive_linear_regression.md` — интерактивный стенд (Marimo).
+- **Глава 2. Кластеризация и снижение размерности**:
+  - `chapter2/pca.ipynb` — метод главных компонент (PCA), собственные векторы и множители Лагранжа.
+  - `chapter2/k_means.ipynb` — кластеризация K-Means, метрики расстояний и метод локтя.
+- **Глава 3. Линейные модели (*Linear Models*)**:
+  - `chapter3/perceptron.ipynb` — перцептрон, гиперплоскость и Hinge Loss.
+  - `chapter3/logistic_regression.ipynb` — сигмоида, оценка максимального правдоподобия (MLE), бинарная кросс-энтропия (BCE) и Autograd.
+  - `chapter3/interactive_perceptron.md` и `chapter3/interactive_logistic_regression.md` — интерактивные стенды (Marimo).
+- **Глава 4. Нейронные сети (*Neural Networks*)**:
+  - `chapter4/neural_network.ipynb` — нейросеть с нуля, цепное правило и Backpropagation (NumPy и PyTorch).
+  - `chapter4/neural_network_weights.ipynb` — визуализация преобразований слоёв (задача XOR) и проблема затухающих градиентов (*Vanishing Gradients*).
+  - `chapter4/autoencoder.ipynb` — автоэнкодер на MNIST, бутылочное горлышко и 2D латентное пространство.
 
-There are also Interactive Notebooks built with Marimo that allow you to see how the weights influence the loss functions.
+## Как пользоваться проектом локально (Windows)
 
-The output of each notebook is a visualization of the machine learning algorithm throughout its training phase, ultimately converging at its optimal weights.
+### Вариант 1. Читать как красивую HTML-книгу в браузере
 
-There is a separate Github Repository for each machine learning algorithm. Thus, this repository is simply the code to configure and build the Jupyter Book. At a very high level, Jupyter Books allow you to build a website with Markdown files and Jupyter Notebooks. Notice that none of the Jupyter Notebooks are in this repository. There is a SH script to download the relevant Jupyter Notebooks from other Github Repos. Once that is complete, the Jupyter Book can be built. The website is updated using the GitHub Action at `.github/workflows/ci.yml` after every commit or pull request. To build the website locally, see the Usage section below.
+После сборки открой файл `_build/html/index.html` в любом браузере.
 
-## Jupyter Notebooks
+Если ты отредактируешь любой ноутбук или заметку и захочешь пересобрать книгу:
 
-- [Neural Networks Repo](https://github.com/gavinkhung/neural-network)
-- [Autoencoder Repo](https://github.com/gavinkhung/autoencoder)
-- [Logistic Regression Repo](https://github.com/gavinkhung/logistic-regression)
-- [Perceptron Repo](https://github.com/gavinkhung/perceptron)
-- [Principal Component Analysis Repo](https://github.com/gavinkhung/pca)
-- [K Means Repo](https://github.com/gavinkhung/k-means-clustering/)
-- [Gradient Descent Repo](https://github.com/gavinkhung/gradient-descent)
-
-## Jupyter Book Info
-
-Table of Contents and structure of the book is specified at `_toc.yml`.
-
-Configuration is specified at `_config.yml`.
-
-For more information, check out the [Jupyter Book Docs](https://jupyterbook.org/en/stable/intro.html).
-
-## Usage
-
-### Step 1: Download the Jupyter Notebooks
-
-```sh
-chmod +x ./download_notebooks.sh
-./download_notebooks.sh
-```
-
-### Step 2: Building the Jupyter Book
-
-#### Option 1: jupyter-book CLI
-
-```sh
-pip install -U jupyter-book
+```powershell
 jupyter-book build .
 ```
 
-#### Option 2: Docker Compose
+### Вариант 2. Запускать и экспериментировать с ноутбуками
 
-```sh
-docker compose run --rm jupyter-book
-docker compose down --remove-orphans --volumes --rmi local
+Все 9 ноутбуков уже лежат прямо в папках `chapter1`–`chapter4` и сохраняются в твоём репозитории. Открывай их напрямую в **VS Code** (с расширением Jupyter) или запусти:
+
+```powershell
+jupyter lab
 ```
 
-#### Option 3: Docker
+---
 
-```sh
-docker build -f Dockerfile.book -t jupyter-book .
-docker run --rm -v "$(pwd)":/usr/src/app jupyter-book
-
-docker stop jupyter-book
-docker rm jupyter-book
-docker rmi jupyter-book
-```
-
-### Step 3: Open the Jupyter Book
-
-Navigate to `_build/html/index.html`
-
-## Build EPUB (NEW)
-
-```sh
-brew install --cask mactex
-nbmerge $(ls chapter1/*.ipynb chapter2/*.ipynb chapter3/*.ipynb chapter4/*.ipynb | sort) -o book/combined.ipynb
-jupyter nbconvert --to latex book/combined.ipynb
-
-docker build -f Dockerfile.pandoc -t my-pandoc .
-docker run --rm -v $(pwd):/data my-pandoc pandoc book/combined.tex -o book/combined.epub --mathml --embed-resources --standalone
-```
-
-## Output
-
-### Marimo Interactive Notebooks
-
-![Marimo](gifs/marimo.gif)
-
-### Mathematically Explained
-
-![latex](gifs/latex.gif)
+*Основано на открытом проекте [Machine Learning Visualized](https://github.com/gavinkhung/machine-learning-visualized) (Gavin Hung, лицензия MIT).*

@@ -1,25 +1,28 @@
-# Table of contents
-# Learn more at https://jupyterbook.org/customize/toc.html
+# Оглавление книги (Table of Contents)
+# Документация: https://jupyterbook.org/customize/toc.html
 
 format: jb-book
 root: index
 parts:
-  - caption: Chapter 1. Optimization
+  - caption: Справочник (всегда под рукой)
+    chapters:
+    - file: reference/math_symbols_and_glossary
+  - caption: Глава 1. Оптимизация (Optimization)
     chapters:
     - file: chapter1/linear_regression
     - file: chapter1/optimizers
     - file: chapter1/interactive_linear_regression
-  - caption: Chapter 2. Clustering and Reduction
+  - caption: Глава 2. Кластеризация и снижение размерности
     chapters:
     - file: chapter2/pca
     - file: chapter2/k_means
-  - caption: Chapter 3. Linear Models
+  - caption: Глава 3. Линейные модели (Linear Models)
     chapters:
     - file: chapter3/perceptron
     - file: chapter3/logistic_regression
     - file: chapter3/interactive_perceptron
     - file: chapter3/interactive_logistic_regression
-  - caption: Chapter 4. Neural Networks
+  - caption: Глава 4. Нейронные сети (Neural Networks)
     chapters:
     - file: chapter4/neural_network
     - file: chapter4/neural_network_weights

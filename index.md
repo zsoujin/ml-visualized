@@ -1,295 +1,286 @@
-# Machine Learning Visualized
+# Машинное обучение в визуализациях
 
-Book of Jupyter Notebooks that implement and mathematically derive machine learning algorithms from first-principles. The output of each notebook is a visualization of the machine learning algorithm throughout its training phase, ultimately converging at its optimal weights. Happy Learning! -- [Gavin H](https://www.linkedin.com/in/gavinkhung/)
+Персональный интерактивный учебник по машинному обучению с нуля: каждая модель разобрана и в коде (NumPy / PyTorch), и в математике — с расшифровкой каждого символа, простыми аналогиями и анимациями процесса обучения.
 
-```{only} html
-[![](https://img.shields.io/github/stars/gavinkhung/machine-learning-visualized?style=social)](https://github.com/gavinkhung/machine-learning-visualized)
-[![](https://img.shields.io/github/forks/gavinkhung/machine-learning-visualized?style=social)](https://github.com/gavinkhung/machine-learning-visualized)
-```
+> **Как удобно учиться по этой книге:**
+> 1. Начни со **[Шпаргалки по символам и глоссария ML](reference/math_symbols_and_glossary)** — держи её под рукой, если встретится незнакомый знак ($\nabla$, $\partial$, $\Sigma$, $\sigma$) или термин.
+> 2. Проходи главы по порядку — от **Главы 1** к **Главе 4**: каждая следующая тема опирается на предыдущую.
+> 3. Внутри каждого ноутбука обращай внимание на блоки **«Простыми словами»** и **«Разбор формулы»** — они переводят математику на язык интуиции и Python-кода.
 
-## Chapter 4. Neural Networks
-
-Extending on linear models, multiple layers will be stacked and new activation functions, besides sigmoid, will be applied, allowing neural networks to learn non-linear, complex functions. The optimization process of finding the optimal weights and biases on a neural network is called Backpropagation.
-
-::::{grid} 1 1 2 2
-:class-container: text-center
+:::::{grid} 1 1 1 1
 :gutter: 3
 
-:::{grid-item-card}
-:link: /chapter4/neural_network_weights
+::::{grid-item-card}
+:link: /reference/math_symbols_and_glossary
 :class-header: bg-light
 
-**Neural Network Loss Landscape**
-^^^
-
-```{image} https://raw.githubusercontent.com/gavinkhung/neural-network/refs/heads/main/neural_network_weights_loss_landscape.gif
-:width: 100%
-```
-
-+++
-Jupyter Notebook {fas}`arrow-right`
+:::{card-header}
+**Шпаргалка по символам ($\Sigma, \nabla, \partial, \sigma, \theta$) и глоссарий ML**
 :::
 
-:::{grid-item-card}
-:link: /chapter4/neural_network_weights
-:class-header: bg-light
+Все математические обозначения, 5 главных идей ML «на пальцах» и словарь сложных терминов с привязкой к Python/NumPy.
 
-**Neural Network Transformations**
-^^^
-
-```{image} https://raw.githubusercontent.com/gavinkhung/neural-network/main/neural_network_weights.gif
-:width: 100%
-```
-
-+++
-Jupyter Notebook {fas}`arrow-right`
+:::{card-footer}
+Открыть справочник {fas}`arrow-right`
 :::
-
-:::{grid-item-card}
-:link: /chapter4/neural_network
-:class-header: bg-light
-
-**Neural Network Function Approximation**
-^^^
-
-```{image} https://raw.githubusercontent.com/gavinkhung/neural-network/main/neural_network.gif
-:width: 100%
-```
-
-+++
-Jupyter Notebook {fas}`arrow-right`
-:::
-
-:::{grid-item-card}
-:link: /chapter4/neural_network
-:class-header: bg-light
-
-**Neural Network Backpropagation**
-^^^
-
-```{image} https://raw.githubusercontent.com/gavinkhung/neural-network/refs/heads/main/neural_network_loss_landscape.gif
-:width: 100%
-```
-
-+++
-Jupyter Notebook {fas}`arrow-right`
-:::
-
-:::{grid-item-card}
-:link: /chapter4/autoencoder
-:class-header: bg-light
-
-**Autoencoder Reconstructions**
-^^^
-
-```{image} https://raw.githubusercontent.com/gavinkhung/autoencoder/refs/heads/main/autoencoder.gif
-:width: 100%
-```
-
-+++
-Jupyter Notebook {fas}`arrow-right`
-:::
-
-:::{grid-item-card}
-:link: /chapter4/autoencoder
-:class-header: bg-light
-
-**Autoencoder Latent Space**
-^^^
-
-```{image} https://raw.githubusercontent.com/gavinkhung/autoencoder/refs/heads/main/autoencoder_latent_space.gif
-:width: 100%
-```
-
-+++
-Jupyter Notebook {fas}`arrow-right`
-:::
-
 ::::
 
-## Chapter 3. Linear Models and Activation Function
+:::::
 
-Linear models, like Perceptrons, predict outcomes by applying a linear combination on the input features. The parameters from the applied linear combination are learned from optimization algorithms, like gradient descent. This is a single-layer neural network without an activation function. Logistic Regression extends the idea of a perceptron by introducing an activation function, called Sigmoid, and the binary cross entropy loss function.
+---
 
-::::{grid} 1 1 2 2
+## Глава 1. Оптимизация (*Optimization*)
+
+Оптимизация — это поиск таких параметров модели, при которых её ошибка (*loss function*) становится минимальной. Здесь мы разберём основу всего машинного обучения — **градиентный спуск (*Gradient Descent*)** на примере линейной регрессии, а затем сравним умные оптимизаторы (**SGD, Momentum, RMSprop, Adam**) на сложном рельефе узкой долины.
+
+:::::{grid} 1 1 2 2
 :class-container: text-center
 :gutter: 3
 
-:::{grid-item-card}
-:link: /chapter3/logistic_regression
-:class-header: bg-light
-
-**Logistic Regression**
-^^^
-
-```{image} https://raw.githubusercontent.com/gavinkhung/logistic-regression/main/logistic_regression.gif
-:width: 100%
-```
-
-+++
-Jupyter Notebook {fas}`arrow-right`
-:::
-
-:::{grid-item-card}
-:link: /chapter3/perceptron
-:class-header: bg-light
-
-**Perceptron**
-^^^
-
-```{image} https://raw.githubusercontent.com/gavinkhung/perceptron/main/perceptron.gif
-:width: 100%
-```
-
-+++
-Jupyter Notebook {fas}`arrow-right`
-:::
-
-::::
-
-## Chapter 2. Clustering and Reduction
-
-Given that machine learning models learn parameters from training data, it is important to conduct analysis on your data. Principal Component Analysis is a method of compressing your data and finding the features that account for most of the variance, allowing you to focus training on those inputs. K-Means is an unsupervised clustering algorithm that allows you to find groups of related data points, which is important for data preprocessing and identifying outliers.
-
-::::{grid} 1 1 2 2
-:class-container: text-center
-:gutter: 3
-
-:::{grid-item-card}
-:link: /chapter2/k_means
-:class-header: bg-light
-
-**K-Means Clustering**
-^^^
-
-```{image} https://raw.githubusercontent.com/gavinkhung/k-means-clustering/main/k_means.gif
-:width: 100%
-```
-
-+++
-Jupyter Notebook {fas}`arrow-right`
-:::
-
-:::{grid-item-card}
-:link: /chapter2/pca
-:class-header: bg-light
-
-**Principal Component Analysis**
-^^^
-
-```{image} https://raw.githubusercontent.com/gavinkhung/pca/main/pca.gif
-:width: 100%
-```
-
-+++
-Jupyter Notebook {fas}`arrow-right`
-:::
-
-::::
-
-## Chapter 1. Optimization
-
-This is the process of finding the optimal input parameters that minimize the values of a function. Extending this idea to machine learning, optimization algorithms need to find the best weights and biases that yield the lowest misprediction on the loss function. Gradient Descent is one such optimization algorithm. Convergence and stability is crucial to learn the parameters.
-
-::::{grid} 1 1 2 2
-:class-container: text-center
-:gutter: 3
-
-:::{grid-item-card}
+::::{grid-item-card}
 :link: /chapter1/linear_regression
 :class-header: bg-light
 
-**Gradient Descent**
-^^^
+:::{card-header}
+**Линейная регрессия и градиентный спуск**
+:::
 
 ```{image} https://raw.githubusercontent.com/gavinkhung/gradient-descent/refs/heads/main/gradient_descent.gif
 :width: 100%
 ```
 
-+++
-Jupyter Notebook {fas}`arrow-right`
+:::{card-footer}
+Открыть ноутбук {fas}`arrow-right`
 :::
+::::
 
-:::{grid-item-card}
+::::{grid-item-card}
 :link: /chapter1/optimizers
 :class-header: bg-light
 
-**Optimizers**
-^^^
+:::{card-header}
+**Оптимизаторы: SGD, Momentum, RMSprop, Adam**
+:::
 
 ```{image} https://raw.githubusercontent.com/gavinkhung/optimizers/refs/heads/main/optimizers_pytorch.gif
 :width: 100%
 ```
 
-+++
-Jupyter Notebook {fas}`arrow-right`
+:::{card-footer}
+Открыть ноутбук {fas}`arrow-right`
 :::
-
 ::::
 
-<!-- ## Table of Contents
+:::::
 
-```{tableofcontents}
-``` -->
+---
 
-## Contributing
+## Глава 2. Кластеризация и снижение размерности (*Clustering & Reduction*)
 
-```{only} html
-[![License: MIT](https://img.shields.io/badge/License-MIT-white.svg)](https://opensource.org/licenses/MIT)
+Прежде чем обучать сложные модели, важно понимать структуру самих данных — даже если у них нет правильных ответов (*unsupervised learning*). **PCA** находит главные направления разброса данных и сжимает их без потери сути, а **K-Means** автоматически разбивает точки на похожие группы (кластеры).
+
+:::::{grid} 1 1 2 2
+:class-container: text-center
+:gutter: 3
+
+::::{grid-item-card}
+:link: /chapter2/pca
+:class-header: bg-light
+
+:::{card-header}
+**Метод главных компонент (PCA)**
+:::
+
+```{image} https://raw.githubusercontent.com/gavinkhung/pca/main/pca.gif
+:width: 100%
 ```
 
-I would love to create a community where people worldwide can add onto to this open-source resource/book. At a very high level, this is just a collection of Jupyter Notebooks that implement a machine learning algorithm.
+:::{card-footer}
+Открыть ноутбук {fas}`arrow-right`
+:::
+::::
 
-If you have a Jupyter Notebook that you want to add to this book, feel free to make a pull request to the [GitHub Repository](https://github.com/gavinkhung/machine-learning-visualized). This is a [reference commit showing all of the necessary code changes](https://github.com/gavinkhung/machine-learning-visualized/commit/98900877d3d1a42c972b3e618ad46968f02513cb).
+::::{grid-item-card}
+:link: /chapter2/k_means
+:class-header: bg-light
 
-Note: You need to upload your Notebook to your own GitHub repository. Assuming you follow the reference commit, the build process for this Jupyter Book will simply download your `.ipynb` file and update the GitHub Pages after the pull request is approved.
+:::{card-header}
+**Кластеризация K-Means и метод локтя**
+:::
 
-## About the Book
+```{image} https://raw.githubusercontent.com/gavinkhung/k-means-clustering/main/k_means.gif
+:width: 100%
+```
 
-> I am a curious learner and am interested in high performance computing systems, especially supporting machine learning workloads. I plan on applying to Computer Science Graduate Programs (Master's Degrees) and pursuing the degree part-time without interrupting my career. If you have any tips or know any contacts about computer science graduate program applications, feel free to reach out to me (ghung AT umd DOT edu).
+:::{card-footer}
+Открыть ноутбук {fas}`arrow-right`
+:::
+::::
 
-I coded these Python Jupyter Notebooks using my lecture notes from classes at the [University of Maryland, College Park](https://www.cs.umd.edu/).
+:::::
 
-If you want to run these Jupyter Notebooks yourself, click the download icon at the top right of any page and select the `.ipynb` option. Then, open and run the code blocks locally or on the cloud, like Google Colab. 
+---
 
-For more advanced users, I made Terraform scripts to quickly spin up AWS SageMaker Notebooks [here](https://github.com/gavinkhung/gpu-inference).
+## Глава 3. Линейные модели и функции активации (*Linear Models*)
 
-### Notable UMD Coursework
+Линейные модели — это «строительные кирпичики» нейросетей. **Перцептрон (*Perceptron*)** проводит плоскую границу между двумя классами, а **логистическая регрессия (*Logistic Regression*)** добавляет функцию активации **сигмоиду (*Sigmoid*)** и функцию потерь **бинарную кросс-энтропию (*Binary Cross-Entropy*)**, чтобы предсказывать плавные вероятности от 0 до 1.
 
-- [CMSC422 Introduction to Machine Learning](https://www.cs.umd.edu/class/fall2023/cmsc422/)
-- [CMSC320 Introduction to Data Science](https://www.cs.umd.edu/class/spring2024/cmsc320-0201/)
-- [UMD QML](https://qmlfire.github.io/)
+:::::{grid} 1 1 2 2
+:class-container: text-center
+:gutter: 3
 
-### Machine Learning Lecture Notes
+::::{grid-item-card}
+:link: /chapter3/perceptron
+:class-header: bg-light
 
-Chapter 1:
+:::{card-header}
+**Перцептрон (Perceptron)**
+:::
 
-- [Gradient Descent Notes](https://github.com/gavinkhung/gradient-descent/blob/main/gradient-descent.pdf)
+```{image} https://raw.githubusercontent.com/gavinkhung/perceptron/main/perceptron.gif
+:width: 100%
+```
 
-Chapter 2:
+:::{card-footer}
+Открыть ноутбук {fas}`arrow-right`
+:::
+::::
 
-- [Principal Component Analysis Notes](https://github.com/gavinkhung/pca/blob/main/pca.pdf)
+::::{grid-item-card}
+:link: /chapter3/logistic_regression
+:class-header: bg-light
 
-Chapter 3:
+:::{card-header}
+**Логистическая регрессия (Logistic Regression)**
+:::
 
-- [Perceptron Notes](https://github.com/gavinkhung/perceptron/blob/main/perceptron.pdf)
-- [Naive Bayes and Maximum Likelihood Estimation Notes](https://github.com/gavinkhung/logistic-regression/blob/main/maximum-likelihood.pdf)
-- [Logistic Regression Notes](https://github.com/gavinkhung/logistic-regression/blob/main/logistic-regression.pdf)
-- [Softmax Regression](https://github.com/gavinkhung/logistic-regression/blob/main/softmax.pdf)
+```{image} https://raw.githubusercontent.com/gavinkhung/logistic-regression/main/logistic_regression.gif
+:width: 100%
+```
 
-Chapter 4:
+:::{card-footer}
+Открыть ноутбук {fas}`arrow-right`
+:::
+::::
 
-- [Neural Networks Forward Propagation Notes](https://github.com/gavinkhung/neural-network/blob/main/forward-propagation.pdf)
-- [Neural Networks Back Propagation Notes](https://github.com/gavinkhung/neural-network/blob/main/back-propagation.pdf)
+:::::
 
-<!-- ## Analytics
+---
 
-<iframe
-  width="100%"
-  height="500px"
-  src="https://datastudio.google.com/embed/reporting/a767567e-8bac-4613-9c17-599a164a6638/page/kIV1C"
-  frameborder="0"
-  style="border: 0"
-  allowfullscreen
-  sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-></iframe> -->
+## Глава 4. Нейронные сети и автоэнкодеры (*Neural Networks*)
+
+Если сложить несколько линейных слоёв друг за другом и вставить между ними нелинейные функции активации (`Tanh`, `ReLU`), модель сможет аппроксимировать сколь угодно сложные зависимости. Здесь ты разберёшь **обратное распространение ошибки (*Backpropagation*)** с нуля, увидишь, как каждый слой искривляет пространство (и почему глубокие сети страдают от **затухающих градиентов**), и соберёшь **автоэнкодер (*Autoencoder*)**, который сжимает рукописные цифры в 2 числа.
+
+:::::{grid} 1 1 2 2
+:class-container: text-center
+:gutter: 3
+
+::::{grid-item-card}
+:link: /chapter4/neural_network
+:class-header: bg-light
+
+:::{card-header}
+**Нейронная сеть: аппроксимация функции**
+:::
+
+```{image} https://raw.githubusercontent.com/gavinkhung/neural-network/main/neural_network.gif
+:width: 100%
+```
+
+:::{card-footer}
+Открыть ноутбук {fas}`arrow-right`
+:::
+::::
+
+::::{grid-item-card}
+:link: /chapter4/neural_network
+:class-header: bg-light
+
+:::{card-header}
+**Ландшафт потерь и Backpropagation**
+:::
+
+```{image} https://raw.githubusercontent.com/gavinkhung/neural-network/refs/heads/main/neural_network_loss_landscape.gif
+:width: 100%
+```
+
+:::{card-footer}
+Открыть ноутбук {fas}`arrow-right`
+:::
+::::
+
+::::{grid-item-card}
+:link: /chapter4/neural_network_weights
+:class-header: bg-light
+
+:::{card-header}
+**Как слои нейросети «выпрямляют» данные (XOR)**
+:::
+
+```{image} https://raw.githubusercontent.com/gavinkhung/neural-network/main/neural_network_weights.gif
+:width: 100%
+```
+
+:::{card-footer}
+Открыть ноутбук {fas}`arrow-right`
+:::
+::::
+
+::::{grid-item-card}
+:link: /chapter4/neural_network_weights
+:class-header: bg-light
+
+:::{card-header}
+**Ландшафт потерь по слоям и затухающие градиенты**
+:::
+
+```{image} https://raw.githubusercontent.com/gavinkhung/neural-network/refs/heads/main/neural_network_weights_loss_landscape.gif
+:width: 100%
+```
+
+:::{card-footer}
+Открыть ноутбук {fas}`arrow-right`
+:::
+::::
+
+::::{grid-item-card}
+:link: /chapter4/autoencoder
+:class-header: bg-light
+
+:::{card-header}
+**Автоэнкодер: восстановление цифр MNIST**
+:::
+
+```{image} https://raw.githubusercontent.com/gavinkhung/autoencoder/refs/heads/main/autoencoder.gif
+:width: 100%
+```
+
+:::{card-footer}
+Открыть ноутбук {fas}`arrow-right`
+:::
+::::
+
+::::{grid-item-card}
+:link: /chapter4/autoencoder
+:class-header: bg-light
+
+:::{card-header}
+**Латентное пространство (Latent Space) автоэнкодера**
+:::
+
+```{image} https://raw.githubusercontent.com/gavinkhung/autoencoder/refs/heads/main/autoencoder_latent_space.gif
+:width: 100%
+```
+
+:::{card-footer}
+Открыть ноутбук {fas}`arrow-right`
+:::
+::::
+
+:::::
+
+---
+
+## Об источнике
+
+Эта персональная версия адаптирована и дополнена подробными объяснениями формул и терминов на русском языке на основе открытого проекта [Machine Learning Visualized](https://github.com/gavinkhung/machine-learning-visualized) (автор: Gavin Hung, лицензия MIT).
