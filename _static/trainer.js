@@ -11,12 +11,149 @@
   const CM_CDN = "https://cdn.jsdelivr.net/npm/codemirror@5.65.16";
   const STORAGE_PREFIX = "ml_vis_trainer_v1_";
 
+  const LANG = (document.documentElement.getAttribute("lang") || "ru").toLowerCase().startsWith("en")
+    ? "en"
+    : "ru";
+
+  const I18N = {
+    ru: {
+      runtimeIdle: "Python (Pyodide + NumPy) запустится при первом запуске кода",
+      loadScriptErr: (src) => "Не удалось загрузить " + src,
+      loadingPyodide: "Загрузка Python (WebAssembly)...",
+      initPyodide: "Инициализация интерпретатора Python...",
+      loadingNumpy: "Загрузка NumPy...",
+      pyReady: "Python 3.12 + NumPy готов",
+      pyLoadErr: (msg) =>
+        "Не удалось загрузить Pyodide (нужен интернет для первой загрузки с jsDelivr CDN): " + msg,
+      loadingMatplotlib: "Загрузка Matplotlib для графиков...",
+      pyMatplotlibReady: "Python 3.12 + NumPy + Matplotlib готов",
+      userCodeFile: "<ваш_код.py>",
+      testsCodeFile: "<автотесты.py>",
+      solved: "Решено",
+      checkSolution: "Проверить решение",
+      runCode: "Запустить код",
+      hint: "Подсказка",
+      solution: "Решение",
+      reset: "Сбросить",
+      hintsLabel: "Подсказки",
+      of: "из",
+      nextHint: "Следующая подсказка",
+      referenceSolution: "Эталонное решение",
+      insertSolution: "Вставить в редактор",
+      step: "Шаг",
+      runningCode: "Выполнение кода...",
+      allPassed: (p, t) => `Все тесты пройдены (${p}/${t})`,
+      pyRuntimeErr: "Ошибка выполнения Python",
+      passedCount: (p, t) => `Пройдено тестов: ${p} из ${t}`,
+      testPassed: "Пройден",
+      testFailed: "Ошибка",
+      execErr: "Ошибка выполнения",
+      codeExecuted: "Код выполнен",
+      stdoutLabel: "Вывод (stdout)",
+      stderrLabel: "Предупреждения (stderr)",
+      noneHintHtml:
+        "Подсказка: функция возвращает <code>None</code> — замените <code>pass</code> на <code>return ...</code>.",
+      tracebackLabel: "Трассировка ошибки (Traceback)",
+      matplotlibPlots: "Графики Matplotlib",
+      presetsLabel: "Шаблоны:",
+      clearOutput: "Очистить вывод",
+      outputLabel: "Вывод",
+      noOutputHint: "(нет вывода — добавьте print(...) или plt.plot(...))",
+      progressTitle: "Прогресс",
+      solvedStats: (s, t, pct) => `Решено: ${s} из ${t} (${pct}%)`,
+      resetProgress: "Сбросить прогресс",
+      openPractice: "Открыть практику",
+      filterAll: (n) => `Все (${n})`,
+      filterTodo: (n) => `Нерешённые (${n})`,
+      filterDone: (n) => `Решённые (${n})`,
+      chapterShort: (n) => `Глава ${n}`,
+      emptyFilter: "В этом фильтре пока нет задач.",
+      confirmResetAll: "Сбросить прогресс и сохранённый код во всех задачах тренажёра?",
+      taskNotFound: (id) => `Задача "${id}" не найдена.`,
+      chapters: [
+        { num: 1, title: "Глава 1. Оптимизация", page: "chapter1_practice.html" },
+        { num: 2, title: "Глава 2. Кластеризация и PCA", page: "chapter2_practice.html" },
+        { num: 3, title: "Глава 3. Линейные модели", page: "chapter3_practice.html" },
+        { num: 4, title: "Глава 4. Нейросети и автоэнкодер", page: "chapter4_practice.html" },
+      ],
+    },
+    en: {
+      runtimeIdle: "Python (Pyodide + NumPy) will start on first code run",
+      loadScriptErr: (src) => "Failed to load " + src,
+      loadingPyodide: "Loading Python (WebAssembly)...",
+      initPyodide: "Initializing Python runtime...",
+      loadingNumpy: "Loading NumPy...",
+      pyReady: "Python 3.12 + NumPy ready",
+      pyLoadErr: (msg) =>
+        "Failed to load Pyodide (internet connection is required for the first load from jsDelivr CDN): " + msg,
+      loadingMatplotlib: "Loading Matplotlib for plotting...",
+      pyMatplotlibReady: "Python 3.12 + NumPy + Matplotlib ready",
+      userCodeFile: "<your_code.py>",
+      testsCodeFile: "<tests.py>",
+      solved: "Solved",
+      checkSolution: "Check solution",
+      runCode: "Run code",
+      hint: "Hint",
+      solution: "Solution",
+      reset: "Reset",
+      hintsLabel: "Hints",
+      of: "of",
+      nextHint: "Next hint",
+      referenceSolution: "Reference solution",
+      insertSolution: "Insert into editor",
+      step: "Step",
+      runningCode: "Running code...",
+      allPassed: (p, t) => `All tests passed (${p}/${t})`,
+      pyRuntimeErr: "Python runtime error",
+      passedCount: (p, t) => `Tests passed: ${p} of ${t}`,
+      testPassed: "Passed",
+      testFailed: "Failed",
+      execErr: "Execution error",
+      codeExecuted: "Code executed",
+      stdoutLabel: "Output (stdout)",
+      stderrLabel: "Warnings (stderr)",
+      noneHintHtml:
+        "Tip: your function returned <code>None</code> — replace <code>pass</code> with <code>return ...</code>.",
+      tracebackLabel: "Error Traceback",
+      matplotlibPlots: "Matplotlib Figures",
+      presetsLabel: "Templates:",
+      clearOutput: "Clear output",
+      outputLabel: "Output",
+      noOutputHint: "(no output — add print(...) or plt.plot(...))",
+      progressTitle: "Progress",
+      solvedStats: (s, t, pct) => `Solved: ${s} of ${t} (${pct}%)`,
+      resetProgress: "Reset progress",
+      openPractice: "Open practice",
+      filterAll: (n) => `All (${n})`,
+      filterTodo: (n) => `Unsolved (${n})`,
+      filterDone: (n) => `Solved (${n})`,
+      chapterShort: (n) => `Chapter ${n}`,
+      emptyFilter: "No exercises match this filter yet.",
+      confirmResetAll: "Reset progress and saved code across all trainer exercises?",
+      taskNotFound: (id) => `Exercise "${id}" not found.`,
+      chapters: [
+        { num: 1, title: "Chapter 1. Optimization", page: "chapter1_practice.html" },
+        { num: 2, title: "Chapter 2. Clustering & PCA", page: "chapter2_practice.html" },
+        { num: 3, title: "Chapter 3. Linear Models", page: "chapter3_practice.html" },
+        { num: 4, title: "Chapter 4. Neural Networks & Autoencoder", page: "chapter4_practice.html" },
+      ],
+    },
+  };
+  const T = I18N[LANG];
+
+  function getDiffClass(difficulty) {
+    const d = String(difficulty || "").toLowerCase();
+    if (d === "базовый" || d === "basic" || d === "easy") return "mlt-badge-easy";
+    if (d === "средний" || d === "intermediate" || d === "medium") return "mlt-badge-medium";
+    return "mlt-badge-hard";
+  }
+
   let pyodidePromise = null;
   let pyodideInstance = null;
   let matplotlibLoaded = false;
   let cmLoadedPromise = null;
   const runtimeListeners = new Set();
-  let runtimeState = { status: "idle", message: "Python (Pyodide + NumPy) запустится при первом запуске кода" };
+  let runtimeState = { status: "idle", message: T.runtimeIdle };
 
   // ---------- Safe localStorage helpers ----------
   function storageGet(key, fallback) {
@@ -92,7 +229,7 @@
       if (existing) {
         if (existing.dataset.loaded === "1") return resolve();
         existing.addEventListener("load", () => resolve(), { once: true });
-        existing.addEventListener("error", () => reject(new Error("Не удалось загрузить " + src)), { once: true });
+        existing.addEventListener("error", () => reject(new Error(T.loadScriptErr(src))), { once: true });
         return;
       }
       const s = document.createElement("script");
@@ -102,7 +239,7 @@
         s.dataset.loaded = "1";
         resolve();
       };
-      s.onerror = () => reject(new Error("Не удалось загрузить " + src));
+      s.onerror = () => reject(new Error(T.loadScriptErr(src)));
       document.head.appendChild(s);
     });
   }
@@ -140,13 +277,13 @@
 
     pyodidePromise = (async () => {
       try {
-        setRuntimeState("loading", "Загрузка Python (WebAssembly)...");
+        setRuntimeState("loading", T.loadingPyodide);
         if (typeof window.loadPyodide !== "function") {
           await loadScript(PYODIDE_CDN + "pyodide.js");
         }
-        setRuntimeState("loading", "Инициализация интерпретатора Python...");
+        setRuntimeState("loading", T.initPyodide);
         const py = await window.loadPyodide({ indexURL: PYODIDE_CDN });
-        setRuntimeState("loading", "Загрузка NumPy...");
+        setRuntimeState("loading", T.loadingNumpy);
         await py.loadPackage(["numpy"]);
 
         // Install helper harness inside Python once
@@ -166,7 +303,7 @@ def _mlt_run_sandbox(user_code):
         if "matplotlib" in sys.modules:
             import matplotlib.pyplot as plt
             plt.close("all")
-        exec(compile(user_code, "<ваш_код.py>", "exec"), ns, ns)
+        exec(compile(user_code, ${JSON.stringify(T.userCodeFile)}, "exec"), ns, ns)
         if "matplotlib.pyplot" in sys.modules:
             import matplotlib.pyplot as plt
             for fignum in plt.get_fignums():
@@ -213,7 +350,7 @@ def _mlt_run_exercise(user_code, test_code):
         if "matplotlib.pyplot" in sys.modules:
             import matplotlib.pyplot as plt
             plt.close("all")
-        exec(compile(user_code, "<ваш_код.py>", "exec"), ns, ns)
+        exec(compile(user_code, ${JSON.stringify(T.userCodeFile)}, "exec"), ns, ns)
         if "matplotlib.pyplot" in sys.modules:
             import matplotlib.pyplot as plt
             for fignum in plt.get_fignums():
@@ -243,7 +380,7 @@ def _mlt_run_exercise(user_code, test_code):
     test_ns["set_visual"] = set_visual
     test_ns["np"] = np
     try:
-        exec(compile(test_code, "<автотесты.py>", "exec"), test_ns, test_ns)
+        exec(compile(test_code, ${JSON.stringify(T.testsCodeFile)}, "exec"), test_ns, test_ns)
     except Exception:
         error_text = traceback.format_exc()
     finally:
@@ -263,14 +400,11 @@ def _mlt_run_exercise(user_code, test_code):
 `);
 
         pyodideInstance = py;
-        setRuntimeState("ready", "Python 3.12 + NumPy готов");
+        setRuntimeState("ready", T.pyReady);
         return py;
       } catch (err) {
         pyodidePromise = null;
-        setRuntimeState(
-          "error",
-          "Не удалось загрузить Pyodide (нужен интернет для первой загрузки с jsDelivr CDN): " + (err && err.message ? err.message : err)
-        );
+        setRuntimeState("error", T.pyLoadErr(err && err.message ? err.message : err));
         throw err;
       }
     })();
@@ -282,7 +416,7 @@ def _mlt_run_exercise(user_code, test_code):
     if (matplotlibLoaded) return;
     if (/\b(matplotlib|pyplot|plt\.)\b/.test(code)) {
       const py = await ensurePyodide();
-      setRuntimeState("loading", "Загрузка Matplotlib для графиков...");
+      setRuntimeState("loading", T.loadingMatplotlib);
       await py.loadPackage(["matplotlib"]);
       await py.runPythonAsync(`
 import matplotlib
@@ -291,7 +425,7 @@ import matplotlib.pyplot as plt
 plt.show = lambda *args, **kwargs: None
 `);
       matplotlibLoaded = true;
-      setRuntimeState("ready", "Python 3.12 + NumPy + Matplotlib готов");
+      setRuntimeState("ready", T.pyMatplotlibReady);
     }
   }
 
@@ -409,12 +543,7 @@ plt.show = lambda *args, **kwargs: None
     const savedCode = storageGet("code_" + task.id, null);
     const initialCode = savedCode !== null ? savedCode : task.starterCode;
 
-    const diffClass =
-      task.difficulty === "Базовый"
-        ? "mlt-badge-easy"
-        : task.difficulty === "Средний"
-        ? "mlt-badge-medium"
-        : "mlt-badge-hard";
+    const diffClass = getDiffClass(task.difficulty);
 
     el.className = "mlt-card" + (solved ? " mlt-solved" : "");
     el.id = "task-" + task.id;
@@ -422,7 +551,7 @@ plt.show = lambda *args, **kwargs: None
       <div class="mlt-card-header">
         <h3 class="mlt-card-title">${esc(task.title)}</h3>
         <div class="mlt-card-meta">
-          <span class="mlt-badge mlt-badge-solved">Решено</span>
+          <span class="mlt-badge mlt-badge-solved">${esc(T.solved)}</span>
           <span class="mlt-badge ${diffClass}">${esc(task.difficulty)}</span>
         </div>
       </div>
@@ -432,24 +561,24 @@ plt.show = lambda *args, **kwargs: None
           <div data-role="editor-mount"></div>
         </div>
         <div class="mlt-toolbar">
-          <button type="button" class="mlt-btn mlt-btn-primary" data-action="check" title="Ctrl+Enter">Проверить решение</button>
-          <button type="button" class="mlt-btn" data-action="run" title="Shift+Enter">Запустить код</button>
-          <button type="button" class="mlt-btn" data-action="hint">Подсказка</button>
-          <button type="button" class="mlt-btn" data-action="solution">Решение</button>
+          <button type="button" class="mlt-btn mlt-btn-primary" data-action="check" title="Ctrl+Enter">${esc(T.checkSolution)}</button>
+          <button type="button" class="mlt-btn" data-action="run" title="Shift+Enter">${esc(T.runCode)}</button>
+          <button type="button" class="mlt-btn" data-action="hint">${esc(T.hint)}</button>
+          <button type="button" class="mlt-btn" data-action="solution">${esc(T.solution)}</button>
           <span class="mlt-spacer"></span>
-          <button type="button" class="mlt-btn mlt-btn-ghost" data-action="reset">Сбросить</button>
+          <button type="button" class="mlt-btn mlt-btn-ghost" data-action="reset">${esc(T.reset)}</button>
         </div>
         <div class="mlt-panel mlt-hint-panel" data-role="hint-panel">
           <div class="mlt-hint-header">
-            <span>Подсказки (<span data-role="hint-count">0 из ${task.hints.length}</span>)</span>
-            <button type="button" class="mlt-btn mlt-btn-sm" data-action="more-hint">Следующая подсказка</button>
+            <span>${esc(T.hintsLabel)} (<span data-role="hint-count">0 ${esc(T.of)} ${task.hints.length}</span>)</span>
+            <button type="button" class="mlt-btn mlt-btn-sm" data-action="more-hint">${esc(T.nextHint)}</button>
           </div>
           <div data-role="hint-list"></div>
         </div>
         <div class="mlt-panel mlt-solution-panel" data-role="solution-panel">
           <div class="mlt-solution-header">
-            <span>Эталонное решение</span>
-            <button type="button" class="mlt-btn mlt-btn-sm" data-action="insert-solution">Вставить в редактор</button>
+            <span>${esc(T.referenceSolution)}</span>
+            <button type="button" class="mlt-btn mlt-btn-sm" data-action="insert-solution">${esc(T.insertSolution)}</button>
           </div>
           <pre class="mlt-solution-pre"><code>${esc(task.solutionCode)}</code></pre>
         </div>
@@ -488,10 +617,10 @@ plt.show = lambda *args, **kwargs: None
     // Progressive hints
     let revealedHints = 0;
     function updateHintsUI() {
-      hintCountEl.textContent = `${revealedHints} из ${task.hints.length}`;
+      hintCountEl.textContent = `${revealedHints} ${T.of} ${task.hints.length}`;
       hintList.innerHTML = task.hints
         .slice(0, revealedHints)
-        .map((h, i) => `<div class="mlt-hint-item"><strong>Шаг ${i + 1}.</strong> ${h}</div>`)
+        .map((h, i) => `<div class="mlt-hint-item"><strong>${esc(T.step)} ${i + 1}.</strong> ${h}</div>`)
         .join("");
       moreHintBtn.style.display = revealedHints < task.hints.length ? "inline-flex" : "none";
     }
@@ -535,14 +664,14 @@ plt.show = lambda *args, **kwargs: None
       checkBtn.disabled = true;
       runBtn.disabled = true;
       outputEl.classList.add("visible");
-      outputEl.innerHTML = `<div class="mlt-verdict info"><span data-role="run-status">Выполнение кода...</span></div>`;
+      outputEl.innerHTML = `<div class="mlt-verdict info"><span data-role="run-status">${esc(T.runningCode)}</span></div>`;
       const statusSpan = outputEl.querySelector('[data-role="run-status"]');
       const unbindStatus = bindLoadingStatus(statusSpan);
 
       try {
         const py = await ensurePyodide();
         await maybeLoadMatplotlib(code);
-        if (statusSpan) statusSpan.textContent = "Выполнение кода...";
+        if (statusSpan) statusSpan.textContent = T.runningCode;
 
         py.globals.set("_mlt_user_code", code);
         let rawJson;
@@ -561,11 +690,11 @@ plt.show = lambda *args, **kwargs: None
           if (res.all_passed) {
             markSolved(task.id, true);
             el.classList.add("mlt-solved");
-            html += `<div class="mlt-verdict pass"><span>Все тесты пройдены (${passedCount}/${totalCount})</span></div>`;
+            html += `<div class="mlt-verdict pass"><span>${esc(T.allPassed(passedCount, totalCount))}</span></div>`;
           } else if (res.error && totalCount === 0) {
-            html += `<div class="mlt-verdict fail"><span>Ошибка выполнения Python</span></div>`;
+            html += `<div class="mlt-verdict fail"><span>${esc(T.pyRuntimeErr)}</span></div>`;
           } else {
-            html += `<div class="mlt-verdict fail"><span>Пройдено тестов: ${passedCount} из ${totalCount}</span></div>`;
+            html += `<div class="mlt-verdict fail"><span>${esc(T.passedCount(passedCount, totalCount))}</span></div>`;
           }
 
           if (res.tests && res.tests.length > 0) {
@@ -573,7 +702,7 @@ plt.show = lambda *args, **kwargs: None
             res.tests.forEach((t) => {
               html += `<li class="mlt-test-item ${t.passed ? "pass" : "fail"}">
                 <div class="mlt-test-row">
-                  <span class="mlt-test-status">${t.passed ? "Пройден" : "Ошибка"}</span>
+                  <span class="mlt-test-status">${esc(t.passed ? T.testPassed : T.testFailed)}</span>
                   <span class="mlt-test-name">${esc(t.name)}</span>
                 </div>
                 ${t.detail ? `<div class="mlt-test-detail">${esc(t.detail)}</div>` : ""}
@@ -583,23 +712,23 @@ plt.show = lambda *args, **kwargs: None
           }
         } else {
           if (res.error) {
-            html += `<div class="mlt-verdict fail"><span>Ошибка выполнения</span></div>`;
+            html += `<div class="mlt-verdict fail"><span>${esc(T.execErr)}</span></div>`;
           } else {
-            html += `<div class="mlt-verdict info"><span>Код выполнен</span></div>`;
+            html += `<div class="mlt-verdict info"><span>${esc(T.codeExecuted)}</span></div>`;
           }
         }
 
         if (res.stdout && res.stdout.trim()) {
-          html += `<div class="mlt-console-label">Вывод (stdout)</div><pre class="mlt-console">${esc(res.stdout)}</pre>`;
+          html += `<div class="mlt-console-label">${esc(T.stdoutLabel)}</div><pre class="mlt-console">${esc(res.stdout)}</pre>`;
         }
         if (res.stderr && res.stderr.trim()) {
-          html += `<div class="mlt-console-label">Предупреждения (stderr)</div><pre class="mlt-console stderr">${esc(res.stderr)}</pre>`;
+          html += `<div class="mlt-console-label">${esc(T.stderrLabel)}</div><pre class="mlt-console stderr">${esc(res.stderr)}</pre>`;
         }
         if (res.error && res.error.trim()) {
           if (/NoneType/.test(res.error)) {
-            html += `<div class="mlt-verdict info"><span>Подсказка: функция возвращает <code>None</code> — замените <code>pass</code> на <code>return ...</code>.</span></div>`;
+            html += `<div class="mlt-verdict info"><span>${T.noneHintHtml}</span></div>`;
           }
-          html += `<div class="mlt-console-label">Трассировка ошибки (Traceback)</div><pre class="mlt-console stderr">${esc(res.error)}</pre>`;
+          html += `<div class="mlt-console-label">${esc(T.tracebackLabel)}</div><pre class="mlt-console stderr">${esc(res.error)}</pre>`;
         }
         if (res.svg && res.svg.trim()) {
           html += `<div class="mlt-visual-box">
@@ -608,7 +737,7 @@ plt.show = lambda *args, **kwargs: None
           </div>`;
         }
         if (res.images && res.images.length > 0) {
-          html += `<div class="mlt-visual-box"><div class="mlt-visual-caption">Графики Matplotlib</div>`;
+          html += `<div class="mlt-visual-box"><div class="mlt-visual-caption">${esc(T.matplotlibPlots)}</div>`;
           res.images.forEach((b64) => {
             html += `<img src="data:image/png;base64,${b64}" alt="Matplotlib figure" />`;
           });
@@ -644,7 +773,7 @@ plt.show = lambda *args, **kwargs: None
     el.innerHTML = `
       <div class="mlt-card-body">
         <div class="mlt-presets-bar">
-          <span class="mlt-presets-label">Шаблоны:</span>
+          <span class="mlt-presets-label">${esc(T.presetsLabel)}</span>
           ${presets
             .map(
               (p, idx) =>
@@ -656,9 +785,9 @@ plt.show = lambda *args, **kwargs: None
           <div data-role="editor-mount"></div>
         </div>
         <div class="mlt-toolbar">
-          <button type="button" class="mlt-btn mlt-btn-primary" data-action="run" title="Ctrl+Enter">Запустить код</button>
+          <button type="button" class="mlt-btn mlt-btn-primary" data-action="run" title="Ctrl+Enter">${esc(T.runCode)}</button>
           <span class="mlt-spacer"></span>
-          <button type="button" class="mlt-btn mlt-btn-ghost" data-action="clear">Очистить вывод</button>
+          <button type="button" class="mlt-btn mlt-btn-ghost" data-action="clear">${esc(T.clearOutput)}</button>
         </div>
         <div class="mlt-output-area" data-role="output"></div>
       </div>
@@ -699,28 +828,28 @@ plt.show = lambda *args, **kwargs: None
       const code = editor.getValue();
       runBtn.disabled = true;
       outputEl.classList.add("visible");
-      outputEl.innerHTML = `<div class="mlt-verdict info"><span data-role="run-status">Выполнение кода...</span></div>`;
+      outputEl.innerHTML = `<div class="mlt-verdict info"><span data-role="run-status">${esc(T.runningCode)}</span></div>`;
       const statusSpan = outputEl.querySelector('[data-role="run-status"]');
       const unbindStatus = bindLoadingStatus(statusSpan);
 
       try {
         const py = await ensurePyodide();
         await maybeLoadMatplotlib(code);
-        if (statusSpan) statusSpan.textContent = "Выполнение кода...";
+        if (statusSpan) statusSpan.textContent = T.runningCode;
         py.globals.set("_mlt_user_code", code);
         const raw = await py.runPythonAsync("_mlt_run_sandbox(_mlt_user_code)");
         const res = JSON.parse(raw);
 
         let html = "";
         if (res.error) {
-          html += `<div class="mlt-verdict fail"><span>Ошибка выполнения</span></div>`;
+          html += `<div class="mlt-verdict fail"><span>${esc(T.execErr)}</span></div>`;
         } else {
-          html += `<div class="mlt-verdict pass"><span>Код выполнен</span></div>`;
+          html += `<div class="mlt-verdict pass"><span>${esc(T.codeExecuted)}</span></div>`;
         }
         if (res.stdout && res.stdout.trim()) {
-          html += `<div class="mlt-console-label">Вывод (stdout)</div><pre class="mlt-console">${esc(res.stdout)}</pre>`;
+          html += `<div class="mlt-console-label">${esc(T.stdoutLabel)}</div><pre class="mlt-console">${esc(res.stdout)}</pre>`;
         } else if (!res.error && (!res.images || res.images.length === 0)) {
-          html += `<div class="mlt-console-label">Вывод</div><pre class="mlt-console">(нет вывода — добавьте print(...) или plt.plot(...))</pre>`;
+          html += `<div class="mlt-console-label">${esc(T.outputLabel)}</div><pre class="mlt-console">${esc(T.noOutputHint)}</pre>`;
         }
         if (res.stderr && res.stderr.trim()) {
           html += `<div class="mlt-console-label">stderr</div><pre class="mlt-console stderr">${esc(res.stderr)}</pre>`;
@@ -729,7 +858,7 @@ plt.show = lambda *args, **kwargs: None
           html += `<div class="mlt-console-label">Traceback</div><pre class="mlt-console stderr">${esc(res.error)}</pre>`;
         }
         if (res.images && res.images.length > 0) {
-          html += `<div class="mlt-visual-box"><div class="mlt-visual-caption">Графики Matplotlib</div>`;
+          html += `<div class="mlt-visual-box"><div class="mlt-visual-caption">${esc(T.matplotlibPlots)}</div>`;
           res.images.forEach((b64) => {
             html += `<img src="data:image/png;base64,${b64}" alt="Matplotlib figure" />`;
           });
@@ -760,12 +889,7 @@ plt.show = lambda *args, **kwargs: None
       const solvedCount = data.tasks.filter((t) => solvedSet.has(t.id)).length;
       const pct = total ? Math.round((solvedCount / total) * 100) : 0;
 
-      const chapters = [
-        { num: 1, title: "Глава 1. Оптимизация", page: "chapter1_practice.html" },
-        { num: 2, title: "Глава 2. Кластеризация и PCA", page: "chapter2_practice.html" },
-        { num: 3, title: "Глава 3. Линейные модели", page: "chapter3_practice.html" },
-        { num: 4, title: "Глава 4. Нейросети и автоэнкодер", page: "chapter4_practice.html" },
-      ];
+      const chapters = T.chapters;
 
       const filteredTasks = data.tasks.filter((t) => {
         if (currentFilter === "all") return true;
@@ -777,10 +901,10 @@ plt.show = lambda *args, **kwargs: None
       el.className = "mlt-dashboard";
       el.innerHTML = `
         <div class="mlt-dashboard-top">
-          <h3 class="mlt-dashboard-title">Прогресс</h3>
+          <h3 class="mlt-dashboard-title">${esc(T.progressTitle)}</h3>
           <div class="mlt-dashboard-actions">
-            <span class="mlt-dashboard-stats">Решено: ${solvedCount} из ${total} (${pct}%)</span>
-            <button type="button" class="mlt-btn mlt-btn-ghost mlt-btn-sm" data-action="reset-all">Сбросить прогресс</button>
+            <span class="mlt-dashboard-stats">${esc(T.solvedStats(solvedCount, total, pct))}</span>
+            <button type="button" class="mlt-btn mlt-btn-ghost mlt-btn-sm" data-action="reset-all">${esc(T.resetProgress)}</button>
           </div>
         </div>
         <div class="mlt-progress-track">
@@ -795,7 +919,7 @@ plt.show = lambda *args, **kwargs: None
               return `<a class="mlt-chapter-card" href="${ch.page}">
                 <div class="mlt-chapter-card-title">${esc(ch.title)}</div>
                 <div class="mlt-chapter-card-meta">
-                  <span>Открыть практику</span>
+                  <span>${esc(T.openPractice)}</span>
                   <span class="mlt-chapter-pill ${isComplete ? "complete" : ""}">${chSolved} / ${chTasks.length}</span>
                 </div>
               </a>`;
@@ -803,27 +927,22 @@ plt.show = lambda *args, **kwargs: None
             .join("")}
         </div>
         <div class="mlt-filter-row">
-          <button type="button" class="mlt-filter-btn ${currentFilter === "all" ? "active" : ""}" data-filter="all">Все (${total})</button>
-          <button type="button" class="mlt-filter-btn ${currentFilter === "todo" ? "active" : ""}" data-filter="todo">Нерешённые (${total - solvedCount})</button>
-          <button type="button" class="mlt-filter-btn ${currentFilter === "done" ? "active" : ""}" data-filter="done">Решённые (${solvedCount})</button>
-          <button type="button" class="mlt-filter-btn ${currentFilter === "1" ? "active" : ""}" data-filter="1">Глава 1</button>
-          <button type="button" class="mlt-filter-btn ${currentFilter === "2" ? "active" : ""}" data-filter="2">Глава 2</button>
-          <button type="button" class="mlt-filter-btn ${currentFilter === "3" ? "active" : ""}" data-filter="3">Глава 3</button>
-          <button type="button" class="mlt-filter-btn ${currentFilter === "4" ? "active" : ""}" data-filter="4">Глава 4</button>
+          <button type="button" class="mlt-filter-btn ${currentFilter === "all" ? "active" : ""}" data-filter="all">${esc(T.filterAll(total))}</button>
+          <button type="button" class="mlt-filter-btn ${currentFilter === "todo" ? "active" : ""}" data-filter="todo">${esc(T.filterTodo(total - solvedCount))}</button>
+          <button type="button" class="mlt-filter-btn ${currentFilter === "done" ? "active" : ""}" data-filter="done">${esc(T.filterDone(solvedCount))}</button>
+          <button type="button" class="mlt-filter-btn ${currentFilter === "1" ? "active" : ""}" data-filter="1">${esc(T.chapterShort(1))}</button>
+          <button type="button" class="mlt-filter-btn ${currentFilter === "2" ? "active" : ""}" data-filter="2">${esc(T.chapterShort(2))}</button>
+          <button type="button" class="mlt-filter-btn ${currentFilter === "3" ? "active" : ""}" data-filter="3">${esc(T.chapterShort(3))}</button>
+          <button type="button" class="mlt-filter-btn ${currentFilter === "4" ? "active" : ""}" data-filter="4">${esc(T.chapterShort(4))}</button>
         </div>
         <div class="mlt-dashboard-tasks-list">
           ${
             filteredTasks.length === 0
-              ? `<div class="mlt-empty-state">В этом фильтре пока нет задач.</div>`
+              ? `<div class="mlt-empty-state">${esc(T.emptyFilter)}</div>`
               : filteredTasks
                   .map((t) => {
                     const isSolved = solvedSet.has(t.id);
-                    const diffClass =
-                      t.difficulty === "Базовый"
-                        ? "mlt-badge-easy"
-                        : t.difficulty === "Средний"
-                        ? "mlt-badge-medium"
-                        : "mlt-badge-hard";
+                    const diffClass = getDiffClass(t.difficulty);
                     return `<a class="mlt-task-row" href="chapter${t.chapter}_practice.html#task-${t.id}">
                       <span class="mlt-task-row-left">
                         <span class="mlt-task-dot ${isSolved ? "solved" : ""}" aria-hidden="true"></span>
@@ -847,7 +966,7 @@ plt.show = lambda *args, **kwargs: None
       const resetAllBtn = el.querySelector('[data-action="reset-all"]');
       if (resetAllBtn) {
         resetAllBtn.addEventListener("click", () => {
-          if (window.confirm("Сбросить прогресс и сохранённый код во всех задачах тренажёра?")) {
+          if (window.confirm(T.confirmResetAll)) {
             resetAllProgress();
             draw();
           }
@@ -877,7 +996,7 @@ plt.show = lambda *args, **kwargs: None
       if (task) {
         renderExerciseWidget(el, task);
       } else {
-        el.innerHTML = `<div class="mlt-verdict fail">Задача "${esc(id)}" не найдена.</div>`;
+        el.innerHTML = `<div class="mlt-verdict fail">${esc(T.taskNotFound(id))}</div>`;
       }
     });
   }

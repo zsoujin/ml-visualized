@@ -32,8 +32,8 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Build the book
-        run: jupyter-book build .
+      - name: Build the book (RU + EN)
+        run: python build_book.py
 
       - name: Add .nojekyll
         run: touch _build/html/.nojekyll

@@ -2,9 +2,9 @@
 $port = 8080
 $bookDir = Join-Path $PSScriptRoot "_build\html"
 
-if (-not (Test-Path (Join-Path $bookDir "index.html"))) {
-    Write-Host "Сборка _build\html не найдена. Собираю книгу..." -ForegroundColor Yellow
-    jupyter-book build $PSScriptRoot
+if (-not (Test-Path (Join-Path $bookDir "index.html")) -or -not (Test-Path (Join-Path $bookDir "en\index.html"))) {
+    Write-Host "Сборка _build\html (RU + EN) не найдена. Собираю книгу..." -ForegroundColor Yellow
+    python (Join-Path $PSScriptRoot "build_book.py")
 }
 
 $url = "http://localhost:$port/index.html"
