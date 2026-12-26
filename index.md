@@ -11,7 +11,8 @@
 :gutter: 3
 
 ::::{grid-item-card}
-:link: /reference/math_symbols_and_glossary
+:link: reference/math_symbols_and_glossary
+:link-type: doc
 :class-header: bg-light
 
 :::{card-header}
@@ -26,7 +27,8 @@
 ::::
 
 ::::{grid-item-card}
-:link: /trainer/index
+:link: trainer/index
+:link-type: doc
 :class-header: bg-light
 
 :::{card-header}
@@ -41,7 +43,8 @@
 ::::
 
 ::::{grid-item-card}
-:link: /trainer/sandbox
+:link: trainer/sandbox
+:link-type: doc
 :class-header: bg-light
 
 :::{card-header}
@@ -68,7 +71,8 @@
 :gutter: 3
 
 ::::{grid-item-card}
-:link: /chapter1/linear_regression
+:link: chapter1/linear_regression
+:link-type: doc
 :class-header: bg-light
 
 :::{card-header}
@@ -85,7 +89,8 @@
 ::::
 
 ::::{grid-item-card}
-:link: /chapter1/optimizers
+:link: chapter1/optimizers
+:link-type: doc
 :class-header: bg-light
 
 :::{card-header}
@@ -114,7 +119,8 @@
 :gutter: 3
 
 ::::{grid-item-card}
-:link: /chapter2/pca
+:link: chapter2/pca
+:link-type: doc
 :class-header: bg-light
 
 :::{card-header}
@@ -131,7 +137,8 @@
 ::::
 
 ::::{grid-item-card}
-:link: /chapter2/k_means
+:link: chapter2/k_means
+:link-type: doc
 :class-header: bg-light
 
 :::{card-header}
@@ -160,7 +167,8 @@
 :gutter: 3
 
 ::::{grid-item-card}
-:link: /chapter3/perceptron
+:link: chapter3/perceptron
+:link-type: doc
 :class-header: bg-light
 
 :::{card-header}
@@ -177,7 +185,8 @@
 ::::
 
 ::::{grid-item-card}
-:link: /chapter3/logistic_regression
+:link: chapter3/logistic_regression
+:link-type: doc
 :class-header: bg-light
 
 :::{card-header}
@@ -206,7 +215,8 @@
 :gutter: 3
 
 ::::{grid-item-card}
-:link: /chapter4/neural_network
+:link: chapter4/neural_network
+:link-type: doc
 :class-header: bg-light
 
 :::{card-header}
@@ -223,7 +233,8 @@
 ::::
 
 ::::{grid-item-card}
-:link: /chapter4/neural_network
+:link: chapter4/neural_network
+:link-type: doc
 :class-header: bg-light
 
 :::{card-header}
@@ -240,7 +251,8 @@
 ::::
 
 ::::{grid-item-card}
-:link: /chapter4/neural_network_weights
+:link: chapter4/neural_network_weights
+:link-type: doc
 :class-header: bg-light
 
 :::{card-header}
@@ -257,7 +269,8 @@
 ::::
 
 ::::{grid-item-card}
-:link: /chapter4/neural_network_weights
+:link: chapter4/neural_network_weights
+:link-type: doc
 :class-header: bg-light
 
 :::{card-header}
@@ -274,7 +287,8 @@
 ::::
 
 ::::{grid-item-card}
-:link: /chapter4/autoencoder
+:link: chapter4/autoencoder
+:link-type: doc
 :class-header: bg-light
 
 :::{card-header}
@@ -291,7 +305,8 @@
 ::::
 
 ::::{grid-item-card}
-:link: /chapter4/autoencoder
+:link: chapter4/autoencoder
+:link-type: doc
 :class-header: bg-light
 
 :::{card-header}
