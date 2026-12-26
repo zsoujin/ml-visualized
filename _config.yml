@@ -30,6 +30,7 @@ sphinx:
     html_show_copyright: false
     sd_card_legacy_separators: false
     html_js_files:
+      - theme_toggle.js
       - trainer_tasks.js
       - trainer.js
     html_context:
