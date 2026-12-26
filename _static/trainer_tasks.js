@@ -291,23 +291,23 @@ window.ML_TRAINER_DATA = {
   ],
   "sandboxPresets": [
     {
-      "name": "📈 Линейная регрессия + график",
+      "name": "Линейная регрессия",
       "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\n# Сгенерируем шумные данные y = 2.5*x + 1\nrng = np.random.default_rng(42)\nx = np.linspace(0, 5, 40)\ny = 2.5 * x + 1.0 + rng.normal(0, 0.8, size=x.shape)\n\n# Обучим линейную регрессию градиентным спуском\nw, b, lr = 0.0, 0.0, 0.05\nlosses = []\nfor epoch in range(150):\n    y_hat = w * x + b\n    losses.append(np.mean((y - y_hat) ** 2))\n    w -= lr * (-2 * np.mean(x * (y - y_hat)))\n    b -= lr * (-2 * np.mean(y - y_hat))\n\nprint(f'Обучено: w = {w:.3f}, b = {b:.3f}, финальный MSE = {losses[-1]:.3f}')\n\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9, 3.6))\nax1.scatter(x, y, alpha=0.75, label='Данные')\nax1.plot(x, w * x + b, color='crimson', lw=2.2, label=f'y = {w:.2f}x + {b:.2f}')\nax1.set_title('Линейная регрессия'); ax1.legend(); ax1.grid(alpha=0.3)\nax2.plot(losses, color='seagreen', lw=2)\nax2.set_title('Снижение MSE'); ax2.set_xlabel('Эпоха'); ax2.grid(alpha=0.3)\nplt.tight_layout()\nplt.show()\n"
     },
     {
-      "name": "🏔️ Сравнение SGD и Adam",
+      "name": "Сравнение SGD и Adam",
       "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\ndef f(x, y): return 0.05 * x**2 + 2.0 * y**2\ndef grad(p): return np.array([0.1 * p[0], 4.0 * p[1]])\n\n# SGD vs Adam\np_sgd = np.array([-8.0, 2.5])\np_adam = np.array([-8.0, 2.5])\nm = v = np.zeros(2)\npath_sgd, path_adam = [p_sgd.copy()], [p_adam.copy()]\n\nfor t in range(1, 80):\n    p_sgd = p_sgd - 0.35 * grad(p_sgd)\n    g = grad(p_adam)\n    m = 0.9 * m + 0.1 * g\n    v = 0.999 * v + 0.001 * (g ** 2)\n    p_adam = p_adam - 0.35 * (m / (1 - 0.9**t)) / (np.sqrt(v / (1 - 0.999**t)) + 1e-8)\n    path_sgd.append(p_sgd.copy()); path_adam.append(p_adam.copy())\n\npath_sgd, path_adam = np.array(path_sgd), np.array(path_adam)\ngx, gy = np.meshgrid(np.linspace(-9, 3, 100), np.linspace(-3.5, 3.5, 100))\nplt.figure(figsize=(7, 3.8))\nplt.contour(gx, gy, f(gx, gy), levels=15, cmap='coolwarm', alpha=0.6)\nplt.plot(path_sgd[:,0], path_sgd[:,1], 'o-', ms=2.5, color='gray', label='SGD')\nplt.plot(path_adam[:,0], path_adam[:,1], 'o-', ms=2.5, color='royalblue', label='Adam')\nplt.scatter([0], [0], color='green', s=70, zorder=5, label='Минимум (0,0)')\nplt.legend(); plt.title('Спуск в узкой долине'); plt.grid(alpha=0.2)\nplt.show()\n"
     },
     {
-      "name": "🎯 K-Means кластеризация",
+      "name": "Кластеризация K-Means",
       "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(0)\nX = np.vstack([\n    rng.normal([0, 0], 0.7, (40, 2)),\n    rng.normal([4, 1], 0.7, (40, 2)),\n    rng.normal([2, 4.5], 0.7, (40, 2)),\n])\nK = 3\ncentroids = X[rng.choice(len(X), K, replace=False)]\nfor _ in range(12):\n    dists = np.linalg.norm(X[:, None, :] - centroids[None, :, :], axis=2)\n    labels = np.argmin(dists, axis=1)\n    centroids = np.array([X[labels == k].mean(axis=0) for k in range(K)])\n\nplt.figure(figsize=(6, 4))\nplt.scatter(X[:, 0], X[:, 1], c=labels, cmap='viridis', alpha=0.75)\nplt.scatter(centroids[:, 0], centroids[:, 1], c='red', marker='*', s=220, edgecolors='black')\nplt.title('Результат K-Means (K=3)'); plt.grid(alpha=0.25)\nplt.show()\n"
     },
     {
-      "name": "🧠 2-слойная нейросеть для XOR",
+      "name": "Нейросеть для XOR",
       "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\n# Классическая нелинейная задача XOR\nX = np.array([[0,0], [0,1], [1,0], [1,1]], dtype=float)\ny = np.array([[0], [1], [1], [0]], dtype=float)\n\nrng = np.random.default_rng(1)\nW1 = rng.normal(0, 1.0, (2, 4)); b1 = np.zeros((1, 4))\nW2 = rng.normal(0, 1.0, (4, 1)); b2 = np.zeros((1, 1))\nsig = lambda z: 1 / (1 + np.exp(-z))\n\nlosses = []\nfor epoch in range(2500):\n    h = np.tanh(X @ W1 + b1)\n    y_hat = sig(h @ W2 + b2)\n    losses.append(np.mean((y - y_hat) ** 2))\n    dz2 = (y_hat - y) * y_hat * (1 - y_hat)\n    dz1 = (dz2 @ W2.T) * (1 - h ** 2)\n    W2 -= 0.5 * (h.T @ dz2); b2 -= 0.5 * dz2.sum(axis=0, keepdims=True)\n    W1 -= 0.5 * (X.T @ dz1); b1 -= 0.5 * dz1.sum(axis=0, keepdims=True)\n\nprint('Предсказания XOR:', np.round(y_hat.ravel(), 3))\nplt.figure(figsize=(6.5, 3.2))\nplt.plot(losses, color='purple', lw=2)\nplt.title('Обучение нейросети на XOR (MSE)'); plt.xlabel('Эпоха'); plt.grid(alpha=0.3)\nplt.show()\n"
     },
     {
-      "name": "📝 Пустой лист (NumPy)",
+      "name": "Пустой скрипт",
       "code": "import numpy as np\n\n# Пиши любые эксперименты с векторами и матрицами!\nA = np.array([[2, 1], [1, 3]])\neigvals, eigvecs = np.linalg.eigh(A)\nprint('Собственные числа:', eigvals)\nprint('Собственные векторы:\\n', eigvecs)\n"
     }
   ]

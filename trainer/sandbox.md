@@ -4,6 +4,4 @@
 
 > **Совет:** при первом использовании `matplotlib.pyplot` браузер автоматически подгрузит пакет Matplotlib (около 3–5 секунд), а все графики из `plt.show()` появятся прямо под редактором.
 
-<div class="mlt-runtime-mount"></div>
-
 <div class="mlt-sandbox-mount"></div>
