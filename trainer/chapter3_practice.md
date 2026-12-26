@@ -2,8 +2,6 @@
 
 Пять задач по линейным классификаторам из [Перцептрона](../chapter3/perceptron) и [Логистической регрессии](../chapter3/logistic_regression): Hinge Loss, обучение разделяющей гиперплоскости, сигмоида с производной, бинарная кросс-энтропия (BCE) и полноценное обучение вероятностного классификатора.
 
-<div class="mlt-runtime-mount"></div>
-
 <div class="mlt-exercise-mount" data-task-id="ch3_hinge"></div>
 
 <div class="mlt-exercise-mount" data-task-id="ch3_perceptron_train"></div>
