@@ -23,26 +23,28 @@ An interactive, visual textbook on machine learning from scratch built with **Ju
 
 ## What's Inside
 
+> **Note:** The checked-in `.ipynb` files in `chapter1`–`chapter4` contain Russian Markdown cells; `build_book.py` substitutes English translations from `en/notebooks_i18n/` during the build. The notebook links below open the rendered English edition, alongside links to the Russian source `.ipynb` files.
+
 - **Reference**
   - [`en/reference/math_symbols_and_glossary.md`](en/reference/math_symbols_and_glossary.md) — math symbols cheat sheet, 5 core ML ideas, and terminology glossary.
 - **Chapter 1. Optimization**
-  - [`chapter1/linear_regression.ipynb`](chapter1/linear_regression.ipynb) — linear regression, MSE, and gradient descent from scratch.
-  - [`chapter1/optimizers.ipynb`](chapter1/optimizers.ipynb) — comparing SGD, Momentum, RMSprop, and Adam (NumPy & PyTorch).
+  - [Linear Regression & Gradient Descent](https://zsoujin.github.io/ml-visualized/en/chapter1/linear_regression.html) ([source `.ipynb`, RU](chapter1/linear_regression.ipynb)) — linear regression, MSE, and gradient descent from scratch.
+  - [Optimizers](https://zsoujin.github.io/ml-visualized/en/chapter1/optimizers.html) ([source `.ipynb`, RU](chapter1/optimizers.ipynb)) — comparing SGD, Momentum, RMSprop, and Adam (NumPy & PyTorch).
   - [`en/chapter1/interactive_linear_regression.md`](en/chapter1/interactive_linear_regression.md) — interactive lab (Marimo).
   - [`en/trainer/chapter1_practice.md`](en/trainer/chapter1_practice.md) — Chapter 1 coding practice.
 - **Chapter 2. Clustering & Dimensionality Reduction**
-  - [`chapter2/pca.ipynb`](chapter2/pca.ipynb) — Principal Component Analysis (PCA), eigenvectors, and Lagrange multipliers.
-  - [`chapter2/k_means.ipynb`](chapter2/k_means.ipynb) — K-Means clustering, distance metrics, and the elbow method.
+  - [Principal Component Analysis (PCA)](https://zsoujin.github.io/ml-visualized/en/chapter2/pca.html) ([source `.ipynb`, RU](chapter2/pca.ipynb)) — PCA, eigenvectors, and Lagrange multipliers.
+  - [K-Means Clustering](https://zsoujin.github.io/ml-visualized/en/chapter2/k_means.html) ([source `.ipynb`, RU](chapter2/k_means.ipynb)) — K-Means clustering, distance metrics, and the elbow method.
   - [`en/trainer/chapter2_practice.md`](en/trainer/chapter2_practice.md) — Chapter 2 coding practice.
 - **Chapter 3. Linear Models**
-  - [`chapter3/perceptron.ipynb`](chapter3/perceptron.ipynb) — Perceptron, separating hyperplane, and Hinge Loss.
-  - [`chapter3/logistic_regression.ipynb`](chapter3/logistic_regression.ipynb) — Sigmoid, Maximum Likelihood Estimation (MLE), Binary Cross-Entropy (BCE), and Autograd.
+  - [Perceptron](https://zsoujin.github.io/ml-visualized/en/chapter3/perceptron.html) ([source `.ipynb`, RU](chapter3/perceptron.ipynb)) — Perceptron, separating hyperplane, and Hinge Loss.
+  - [Logistic Regression](https://zsoujin.github.io/ml-visualized/en/chapter3/logistic_regression.html) ([source `.ipynb`, RU](chapter3/logistic_regression.ipynb)) — Sigmoid, Maximum Likelihood Estimation (MLE), Binary Cross-Entropy (BCE), and Autograd.
   - [`en/chapter3/interactive_perceptron.md`](en/chapter3/interactive_perceptron.md) and [`en/chapter3/interactive_logistic_regression.md`](en/chapter3/interactive_logistic_regression.md) — interactive labs (Marimo).
   - [`en/trainer/chapter3_practice.md`](en/trainer/chapter3_practice.md) — Chapter 3 coding practice.
 - **Chapter 4. Neural Networks**
-  - [`chapter4/neural_network.ipynb`](chapter4/neural_network.ipynb) — neural network from scratch, chain rule, and Backpropagation (NumPy & PyTorch).
-  - [`chapter4/neural_network_weights.ipynb`](chapter4/neural_network_weights.ipynb) — visualizing layer transformations (XOR problem) and vanishing gradients.
-  - [`chapter4/autoencoder.ipynb`](chapter4/autoencoder.ipynb) — MNIST autoencoder, bottleneck architecture, and 2D latent space.
+  - [Neural Network](https://zsoujin.github.io/ml-visualized/en/chapter4/neural_network.html) ([source `.ipynb`, RU](chapter4/neural_network.ipynb)) — neural network from scratch, chain rule, and Backpropagation (NumPy & PyTorch).
+  - [Neural Network Weights](https://zsoujin.github.io/ml-visualized/en/chapter4/neural_network_weights.html) ([source `.ipynb`, RU](chapter4/neural_network_weights.ipynb)) — visualizing layer transformations (XOR problem) and vanishing gradients.
+  - [Autoencoder](https://zsoujin.github.io/ml-visualized/en/chapter4/autoencoder.html) ([source `.ipynb`, RU](chapter4/autoencoder.ipynb)) — MNIST autoencoder, bottleneck architecture, and 2D latent space.
   - [`en/trainer/chapter4_practice.md`](en/trainer/chapter4_practice.md) — Chapter 4 coding practice.
 - **Code Trainer & Sandbox**
   - [`en/trainer/index.md`](en/trainer/index.md) — overview of all 18 interactive coding exercises.
@@ -88,7 +90,7 @@ python build_book.py --only-ru
 
 ### 3. Experiment directly with the notebooks
 
-All 9 Jupyter notebooks live in `chapter1`–`chapter4`. Open them directly in **VS Code** (with the Jupyter extension) or launch:
+All 9 source Jupyter notebooks live in `chapter1`–`chapter4` (with Russian Markdown cells; running `python build_book.py --only-en` also generates English copies under `_build/en_src/`). Open them directly in **VS Code** (with the Jupyter extension) or launch:
 
 ```bash
 jupyter lab
