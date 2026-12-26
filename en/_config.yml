@@ -1,0 +1,40 @@
+# Jupyter Book configuration (English edition)
+# Docs: https://jupyterbook.org/customize/config.html
+
+title: Machine Learning Visualized
+author: Personal Study Guide (based on Machine Learning Visualized by Gavin Hung)
+
+only_build_toc_files: true
+
+execute:
+  execute_notebooks: 'off'
+
+latex:
+  latex_documents:
+    targetname: book.tex
+
+html:
+  favicon: logo.png
+  use_issues_button: false
+  use_repository_button: false
+  extra_css:
+    - _static/custom.css
+    - _static/trainer.css
+
+sphinx:
+  recursive_update: true
+  config:
+    language: en
+    html_show_copyright: false
+    sd_card_legacy_separators: false
+    html_js_files:
+      - theme_toggle.js
+      - lang_toggle.js
+      - trainer_tasks_en.js
+      - trainer.js
+    html_context:
+      default_mode: light
+    html_theme_options:
+      navigation_with_keys: false
+  extra_extensions:
+    - 'sphinx.ext.autodoc'

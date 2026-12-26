@@ -1,0 +1,37 @@
+# Table of Contents (English edition)
+# Docs: https://jupyterbook.org/customize/toc.html
+
+format: jb-book
+root: index
+parts:
+  - caption: Reference
+    chapters:
+    - file: reference/math_symbols_and_glossary
+  - caption: Chapter 1. Optimization
+    chapters:
+    - file: chapter1/linear_regression
+    - file: chapter1/optimizers
+    - file: chapter1/interactive_linear_regression
+    - file: trainer/chapter1_practice
+  - caption: Chapter 2. Clustering & Dimensionality Reduction
+    chapters:
+    - file: chapter2/pca
+    - file: chapter2/k_means
+    - file: trainer/chapter2_practice
+  - caption: Chapter 3. Linear Models
+    chapters:
+    - file: chapter3/perceptron
+    - file: chapter3/logistic_regression
+    - file: chapter3/interactive_perceptron
+    - file: chapter3/interactive_logistic_regression
+    - file: trainer/chapter3_practice
+  - caption: Chapter 4. Neural Networks
+    chapters:
+    - file: chapter4/neural_network
+    - file: chapter4/neural_network_weights
+    - file: chapter4/autoencoder
+    - file: trainer/chapter4_practice
+  - caption: Code Trainer & Sandbox
+    chapters:
+    - file: trainer/index
+    - file: trainer/sandbox
