@@ -21,6 +21,7 @@ html:
   use_repository_button: false
   extra_css:
     - _static/custom.css
+    - _static/trainer.css
 
 sphinx:
   recursive_update: true
@@ -28,6 +29,9 @@ sphinx:
     language: ru
     html_show_copyright: false
     sd_card_legacy_separators: false
+    html_js_files:
+      - trainer_tasks.js
+      - trainer.js
     html_context:
       default_mode: light
     html_theme_options:

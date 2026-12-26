@@ -4,9 +4,15 @@
 format: jb-book
 root: index
 parts:
-  - caption: Справочник (всегда под рукой)
+  - caption: Справочник и Тренажёр
     chapters:
     - file: reference/math_symbols_and_glossary
+    - file: trainer/index
+    - file: trainer/chapter1_practice
+    - file: trainer/chapter2_practice
+    - file: trainer/chapter3_practice
+    - file: trainer/chapter4_practice
+    - file: trainer/sandbox
   - caption: Глава 1. Оптимизация (Optimization)
     chapters:
     - file: chapter1/linear_regression
