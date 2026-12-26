@@ -82,6 +82,7 @@
     btn.setAttribute("aria-label", tooltipText);
     btn.setAttribute("data-bs-placement", "bottom");
     btn.setAttribute("data-bs-toggle", "tooltip");
+    btn.setAttribute("data-bs-trigger", "hover");
     btn.innerHTML =
       '<span class="btn__icon-container"><i class="fa-solid fa-globe" aria-hidden="true"></i></span>' +
       '<span class="lang-switch-code">' +
@@ -100,9 +101,16 @@
       container.appendChild(btn);
     }
 
-    if (window.bootstrap && typeof window.bootstrap.Tooltip === "function") {
+    if (
+      document.readyState === "complete" &&
+      window.bootstrap &&
+      typeof window.bootstrap.Tooltip === "function"
+    ) {
       try {
-        new window.bootstrap.Tooltip(btn);
+        window.bootstrap.Tooltip.getOrCreateInstance(btn, {
+          delay: { show: 500, hide: 100 },
+          trigger: "hover",
+        });
       } catch (_) {}
     }
   }

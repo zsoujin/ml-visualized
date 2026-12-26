@@ -85,6 +85,26 @@ button.sidebar-toggle.primary-toggle {
   outline: 2px solid var(--pst-color-accent);
 }
 
+/* Keep header dropdown menus (download) in one consistent position on hover and click */
+.bd-header-article .dropdown {
+  position: relative;
+}
+
+.bd-header-article .dropdown-menu {
+  top: 100% !important;
+  right: 0 !important;
+  left: auto !important;
+  inset: 100% 0 auto auto !important;
+  transform: none !important;
+  margin-top: 0 !important;
+}
+
+/* Allow click-to-close on header dropdowns even while the cursor remains over the trigger */
+.bd-header-article .dropdown.dropdown-hover-suppressed .btn:not(.show):hover + .dropdown-menu,
+.bd-header-article .dropdown.dropdown-hover-suppressed .dropdown-menu:not(.show):hover {
+  display: none;
+}
+
 [data-theme="dark"] .bd-article blockquote {
   background: rgba(59, 130, 246, 0.1);
   color: #e2e8f0;

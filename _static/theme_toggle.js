@@ -40,7 +40,7 @@
       if (!btn) return;
 
       event.preventDefault();
-      event.stopImmediatePropagation();
+      event.stopPropagation();
 
       const current =
         document.documentElement.dataset.theme === "dark" ? "dark" : "light";
