@@ -106,6 +106,8 @@ def prepare_english_sources() -> None:
 def build_ru() -> None:
     print("[build_book] Building Russian edition -> _build/html/", flush=True)
     run_jb_build(ROOT)
+    # Ensure updated CSS/JS assets are always synced even on incremental Sphinx builds
+    shutil.copytree(ROOT / "_static", HTML_DIR / "_static", dirs_exist_ok=True)
 
 
 def build_en() -> None:

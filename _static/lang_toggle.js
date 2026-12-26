@@ -1,4 +1,5 @@
-/* Language switcher (RU <-> EN) injected into sphinx-book-theme's article header.
+/* Two-state language switcher (RU <-> EN) styled to match sphinx-book-theme's
+   native header icon buttons (download, fullscreen, light/dark theme).
    Works across GitHub Pages subpaths, localhost, custom domains, and file:// URLs. */
 (function () {
   "use strict";
@@ -67,46 +68,42 @@
 
   function mountSwitcher() {
     const container = document.querySelector(".article-header-buttons");
-    if (!container || container.querySelector(".lang-switch-group")) return;
+    if (!container || container.querySelector(".lang-switch-button")) return;
 
     const currentLang = getCurrentLang();
-    const group = document.createElement("div");
-    group.className = "lang-switch-group";
-    group.setAttribute("role", "group");
-    group.setAttribute(
-      "aria-label",
-      currentLang === "en" ? "Language switcher" : "Переключатель языка"
-    );
+    const nextLang = currentLang === "en" ? "ru" : "en";
+    const tooltipText =
+      currentLang === "en" ? "Переключить на русский (RU)" : "Switch to English (EN)";
 
-    const langs = [
-      { code: "ru", label: "RU", title: "Русский" },
-      { code: "en", label: "EN", title: "English" },
-    ];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-sm navbar-btn lang-switch-button";
+    btn.title = tooltipText;
+    btn.setAttribute("aria-label", tooltipText);
+    btn.setAttribute("data-bs-placement", "bottom");
+    btn.setAttribute("data-bs-toggle", "tooltip");
+    btn.innerHTML =
+      '<span class="btn__icon-container"><i class="fa-solid fa-globe" aria-hidden="true"></i></span>' +
+      '<span class="lang-switch-code">' +
+      currentLang.toUpperCase() +
+      "</span>";
 
-    langs.forEach(function (item) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className =
-        "lang-switch-btn" + (currentLang === item.code ? " is-active" : "");
-      btn.textContent = item.label;
-      btn.title = item.title;
-      btn.setAttribute("aria-pressed", currentLang === item.code ? "true" : "false");
-
-      btn.addEventListener("click", function () {
-        safeSet(STORAGE_KEY, item.code);
-        if (item.code !== currentLang) {
-          window.location.href = getTargetUrl(item.code);
-        }
-      });
-
-      group.appendChild(btn);
+    btn.addEventListener("click", function () {
+      safeSet(STORAGE_KEY, nextLang);
+      window.location.href = getTargetUrl(nextLang);
     });
 
     const themeBtn = container.querySelector(".theme-switch-button");
     if (themeBtn && themeBtn.parentNode === container) {
-      container.insertBefore(group, themeBtn);
+      container.insertBefore(btn, themeBtn);
     } else {
-      container.appendChild(group);
+      container.appendChild(btn);
+    }
+
+    if (window.bootstrap && typeof window.bootstrap.Tooltip === "function") {
+      try {
+        new window.bootstrap.Tooltip(btn);
+      } catch (_) {}
     }
   }
 

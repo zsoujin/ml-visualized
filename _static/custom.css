@@ -48,42 +48,41 @@ button.sidebar-toggle.primary-toggle {
   display: none;
 }
 
-/* Language switcher pill (RU | EN) in the article header */
-.lang-switch-group {
+/* Language switcher button aligned with sphinx-book-theme header icon buttons */
+.bd-header-article .lang-switch-button {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 2px;
-  margin-right: 0.35rem;
-  border-radius: 7px;
-  border: 1px solid var(--pst-color-border, #cbd5e1);
-  background: var(--pst-color-surface, #f8fafc);
-  vertical-align: middle;
+  gap: 0.28rem;
+  margin: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--pst-color-text-muted);
+  transition: color 0.25s ease-out;
 }
 
-.lang-switch-btn {
-  appearance: none;
-  border: none;
-  background: transparent;
-  color: var(--pst-color-text-muted, #475569);
-  font-size: 0.75rem;
+.bd-header-article .lang-switch-button .btn__icon-container {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.1rem;
+  padding: 0;
+}
+
+.bd-header-article .lang-switch-button .lang-switch-code {
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.03em;
   line-height: 1;
-  padding: 0.32rem 0.5rem;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  padding: 0;
 }
 
-.lang-switch-btn:hover {
-  color: var(--pst-color-text-base, #0f172a);
-  background: rgba(148, 163, 184, 0.18);
+.bd-header-article .lang-switch-button:hover,
+.bd-header-article .lang-switch-button:active {
+  background-color: unset !important;
+  color: var(--pst-color-text-base);
 }
 
-.lang-switch-btn.is-active {
-  background: var(--pst-color-primary, #2563eb);
-  color: #ffffff;
+.bd-header-article .lang-switch-button:focus-visible {
+  outline: 2px solid var(--pst-color-accent);
 }
 
 [data-theme="dark"] .bd-article blockquote {
